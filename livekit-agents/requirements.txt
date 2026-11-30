@@ -1,4 +1,4 @@
-livekit-agents[deepgram,elevenlabs,openai,silero,turn-detector]~=1.8.11
+livekit-agents[deepgram,elevenlabs,openai,silero,turn-detector]~=1.9.0
 livekit-plugins-noise-cancellation
 python-dotenv>=1.2.4
-pydantic>=2.14.3
+pydantic>=2.14.4
