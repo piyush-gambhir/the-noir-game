@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        node: ['26.13.0']
+        node: ['26.13.1']
     defaults:
       run:
         working-directory: web
