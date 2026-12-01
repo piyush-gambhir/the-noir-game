@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -23,9 +23,9 @@ class ParsedTurn(BaseModel):
     state: State = "calm"
     stress_level: float = Field(0.0, ge=0.0, le=1.0)
     contradiction_caught: bool = False
-    contradiction_topic: Optional[str] = None
-    ending: Optional[Ending] = None
-    internal_note: Optional[str] = None
+    contradiction_topic: str | None = None
+    ending: Ending | None = None
+    internal_note: str | None = None
 
 
 

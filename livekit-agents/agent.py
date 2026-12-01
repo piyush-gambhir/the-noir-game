@@ -15,7 +15,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from livekit import agents
-from livekit.agents import Agent, AgentSession, JobContext, WorkerOptions, cli, room_io
+from livekit.agents import Agent, AgentSession, JobContext, TurnHandlingOptions, WorkerOptions, cli, room_io
 from livekit.plugins import deepgram, elevenlabs, noise_cancellation, silero
 from livekit.plugins import openai as lk_openai
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
@@ -67,7 +67,7 @@ async def entrypoint(ctx: JobContext) -> None:
         llm=llm,
         tts=tts,
         vad=silero.VAD.load(),
-        turn_detection=MultilingualModel(),
+        turn_handling=TurnHandlingOptions(turn_detection=MultilingualModel()),
     )
 
 
@@ -84,8 +84,10 @@ async def entrypoint(ctx: JobContext) -> None:
     await session.start(
         room=ctx.room,
         agent=Agent(instructions=build_system_prompt(suspect)),
-        room_input_options=room_io.RoomInputOptions(
-            noise_cancellation=noise_cancellation.BVC(),
+        room_options=room_io.RoomOptions(
+            audio_input=room_io.AudioInputOptions(
+                noise_cancellation=noise_cancellation.BVC(),
+            ),
         ),
     )
 
